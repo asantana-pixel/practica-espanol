@@ -485,7 +485,7 @@ details.yours{box-shadow:var(--shadow)}
     return { code: "error" };
   }
   /* ======= PEGA AQUÍ LA URL DE TU APP DE APPS SCRIPT (la que termina en /exec) ======= */
-  var URL_IA = "PEGA_AQUI_TU_URL_EXEC";
+  var URL_IA = "https://script.google.com/macros/s/AKfycbxfGBsvqIaw2KMjHBAvpxaBCDr1walJ2DFmQnds1q6uOks4s0rGjxNGHl8vXr73fgwl/exec";
 
   function llamar(messages, comoJson, rapido, signal){
     if (URL_IA.indexOf("https://") !== 0) return Promise.reject({ code: "sin_url" });
