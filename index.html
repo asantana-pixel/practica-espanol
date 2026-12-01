@@ -532,7 +532,7 @@ audio{width:100%;margin:.5rem 0}
     return { code: "error:" + m.replace(/^Error:\s*/, "") };
   }
   /* ======= PEGA AQUÍ LA URL DE TU APP DE APPS SCRIPT (la que termina en /exec) ======= */
-  var URL_IA = "https://script.google.com/macros/s/AKfycbxfGBsvqIaw2KMjHBAvpxaBCDr1walJ2DFmQnds1q6uOks4s0rGjxNGHl8vXr73fgwl/exec";
+  var URL_IA = "PEGA_AQUI_TU_URL_EXEC";
 
   function llamar(messages, comoJson, rapido, signal){
     if (URL_IA.indexOf("https://") !== 0) return Promise.reject({ code: "sin_url" });
@@ -1438,14 +1438,14 @@ Respuesta del estudiante:
 }
 
 const FOCO = {
-  respuesta: `Enfócate en el CONTENIDO y la COMUNICACIÓN: ¿respondió de verdad al tema o la pregunta?, ¿desarrolló sus ideas con detalles, ejemplos y opiniones?, ¿cómo fue la fluidez y la extensión? (La organización y los conectores tienen su propio botón: no los analices aquí.) En una conversación, comenta también si reaccionó a lo que le dijeron, si hizo preguntas y si mantuvo la conversación viva. En "para_mejorar" muestra frases suyas que podría desarrollar más y una versión más completa.`,
+  respuesta: `Enfócate en el CONTENIDO y la COMUNICACIÓN: ¿respondió de verdad al tema o la pregunta?, ¿desarrolló sus ideas con detalles, ejemplos y opiniones?, ¿cómo fue la fluidez y la extensión? (La organización y los conectores tienen su propio botón: no los analices aquí.) En una conversación, comenta también si reaccionó a lo que le dijeron, si hizo preguntas y si mantuvo la conversación viva. En "para_mejorar" muestra frases suyas que podría desarrollar más (con un detalle, una razón o un ejemplo) y una versión más completa. Aquí NO corrijas gramática ni vocabulario: si la frase tiene un error, escribe la versión desarrollada ya corregida, pero el "por_que" debe explicar qué idea añadiste.`,
   conectores: "",
   gramatica: `Enfócate SOLO en la GRAMÁTICA: concordancia de género y número, conjugación, ser/estar, pretérito/imperfecto, subjuntivo, preposiciones (por/para, a personal), artículos, pronombres, orden de palabras, y en textos escritos también acentos y ortografía. Escoge los errores más importantes y útiles (máximo 6), no todos. En "tu_dijiste" copia la frase EXACTA del estudiante; en "mejor" da la versión corregida; en "por_que" explica la regla en una oración sencilla. Si casi no hay errores, dilo y propón una estructura más avanzada que podría intentar.`,
-  vocabulario: `Enfócate SOLO en el VOCABULARIO: variedad, palabras que repite mucho (como "muy", "bueno", "cosa", "tener"), anglicismos o traducciones literales del inglés, y palabras demasiado básicas para su nivel. En "para_mejorar" muestra frases suyas reescritas con vocabulario más preciso o rico. Además incluye en "palabras_nuevas" de 5 a 8 palabras o expresiones útiles para este tema, cada una con un ejemplo corto.`,
-  pronunciacion: `Enfócate en la PRONUNCIACIÓN. Importante: no tienes el audio, solo una transcripción automática. Úsala así: (1) busca palabras que no encajan en el contexto o que parecen mal transcritas; probablemente el sistema no entendió bien la pronunciación. En "tu_dijiste" pon lo que salió en la transcripción, en "mejor" la palabra que probablemente quiso decir, y en "por_que" qué sonido pudo causar la confusión y cómo pronunciarlo. (2) Escoge palabras que el estudiante SÍ usó y que tienen sonidos difíciles para hablantes de inglés (r y rr, vocales puras y cortas, d suave entre vocales, t y p sin aire, j, ll/y, acento en la sílaba correcta, diptongos) y da consejos concretos. En el resumen, aclara con honestidad que es una estimación basada en la transcripción y que su profesora puede darle feedback más exacto escuchándolo.`
+  vocabulario: `Enfócate SOLO en el VOCABULARIO (no en la gramática): variedad, palabras que repite mucho (como "muy", "bueno", "cosa", "tener"), anglicismos o traducciones literales del inglés, y palabras demasiado básicas para su nivel. En "para_mejorar" muestra frases suyas reescritas con vocabulario más preciso o rico. Además incluye en "palabras_nuevas" de 5 a 8 palabras o expresiones útiles para este tema, cada una con un ejemplo corto.`,
+  pronunciacion: `Enfócate en la PRONUNCIACIÓN. Importante: no tienes el audio, solo una transcripción automática. Úsala así: (1) busca palabras que no encajan en el contexto o que parecen mal transcritas; probablemente el sistema no entendió bien la pronunciación. En "tu_dijiste" pon lo que salió en la transcripción, en "mejor" la palabra que probablemente quiso decir, y en "por_que" qué sonido pudo causar la confusión y cómo pronunciarlo. (2) Escoge palabras que el estudiante SÍ usó y que tienen sonidos difíciles para hablantes de inglés (r y rr, vocales puras y cortas, d suave entre vocales, t y p sin aire, j, ll/y, acento en la sílaba correcta, diptongos) y da consejos concretos. En el resumen, aclara con honestidad que es una estimación basada en la transcripción y que su profesora puede darle feedback más exacto escuchándolo. NUNCA pongas errores de gramática ni de vocabulario (de género, de tiempo verbal, de preposición…): esos tienen su propio botón. Aquí solo van sonidos, acentuación y entonación. Si no encuentras problemas claros de pronunciación, pon en "para_mejorar" 1 o 2 palabras difíciles que usó y cómo pronunciarlas bien.`
 };
 
-const FOCO_PRON_AUDIO = `Enfócate en la PRONUNCIACIÓN. Tienes el AUDIO real de la voz del estudiante: escúchalo con atención. Evalúa los sonidos (r y rr, vocales puras y cortas, d suave entre vocales, t y p sin aire, j, ll/y, z/c), la acentuación de las palabras, la entonación y el ritmo. El acento extranjero NO es un error: solo cuenta lo que dificulta entender. En "tu_dijiste" escribe la palabra o frase tal como la pronunció (puedes describir el sonido, por ejemplo «"pero" sonó como "perro"»), en "mejor" cómo debe sonar y en "por_que" un consejo concreto para producir ese sonido. En "lo_que_funciona" menciona sonidos o palabras que pronunció bien. Si se corrige a sí mismo, no lo cuentes como error.`;
+const FOCO_PRON_AUDIO = `Enfócate en la PRONUNCIACIÓN. Tienes el AUDIO real de la voz del estudiante: escúchalo con atención. Evalúa los sonidos (r y rr, vocales puras y cortas, d suave entre vocales, t y p sin aire, j, ll/y, z/c), la acentuación de las palabras, la entonación y el ritmo. El acento extranjero NO es un error: solo cuenta lo que dificulta entender. En "tu_dijiste" escribe la palabra o frase tal como la pronunció (puedes describir el sonido, por ejemplo «"pero" sonó como "perro"»), en "mejor" cómo debe sonar y en "por_que" un consejo concreto para producir ese sonido. En "lo_que_funciona" menciona sonidos o palabras que pronunció bien. Si se corrige a sí mismo, no lo cuentes como error. NUNCA pongas errores de gramática ni de vocabulario (de género, de tiempo verbal, de preposición…): esos tienen su propio botón. Aquí solo van sonidos, acentuación y entonación. Si no encuentras problemas claros de pronunciación, pon en "para_mejorar" 1 o 2 palabras difíciles que usó y cómo pronunciarlas bien.`;
 const CATS = { respuesta: null, conectores: "Organización y conectores", gramatica: "Gramática y complejidad", vocabulario: "Vocabulario", pronunciacion: null };
 function focoConectores(){
   const lista = FRASES[state.nivel];
@@ -1484,6 +1484,9 @@ ${contexto()}${notaAudio}
 ${foco}${rub}
 
 Reglas para todas las categorías:
+- Esta es SOLO la categoría «${NOMBRES_FB[tipo]}». Cada categoría tiene su propio botón, así que en "para_mejorar" pon SOLO cosas de esta categoría. Un error de gramática (concordancia de género o número, tiempo verbal, preposición, ser/estar…) va SOLO en la categoría de gramática: no lo repitas aquí si esta no es la categoría de gramática.
+- Cada versión en "mejor" debe conservar lo que el estudiante quiso decir: la misma idea y el mismo tiempo verbal (si habló de algo que pasó, mantén el pasado; por ejemplo «me gustó mucho estar en la playa», no «me gusta la playa»). Cambia solo lo necesario.
+- Revisa dos veces que cada versión en "mejor" sea español correcto y natural, como lo diría un hablante nativo. Si no estás seguro de una corrección, no la incluyas.
 - Si una palabra, frase o expresión es correcta y natural en español, acéptala como correcta aunque no sea la forma de la lista ni la que tú usarías. No la corrijas solo para cambiarla por otra; solo puedes sugerir una alternativa en "lo_que_funciona" o como idea extra, nunca como error.${state.modo === "monologo" || state.modo === "convo" ? `
 - AUTOCORRECCIONES: si el estudiante se corrige solo mientras habla (dice algo mal y enseguida lo repite bien, por ejemplo «yo fue… yo fui», «la problema, el problema», «tengo… tenía»), NO es un error: no lo pongas en "para_mejorar", no lo cuentes en la rúbrica y no lo menciones como problema. Puedes mencionarlo como algo positivo (se da cuenta de sus errores). En la transcripción, una autocorrección aparece como una palabra o frase seguida enseguida de su versión corregida.
 - Tampoco cuentes como errores las repeticiones, las muletillas (este, eh, bueno) ni las frases que empieza y luego reformula.` : ""}
@@ -1695,9 +1698,17 @@ function descargarDoc(tipos){
   const lineas = String(state.texto || "").replace(/^Estudiante:/gm, "Yo:").split(/\n+/).filter(l => l.trim());
   const oralDoc = state.modo === "monologo" || state.modo === "convo";
   const ORDEN = ["gramatica", "vocabulario", "conectores", "respuesta", "pronunciacion"];
+  const clave = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zñ0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  const vistos = new Set();
   const mejoras = ORDEN.filter(t => tipos.includes(t) && state.feedback[t]).map(t => {
     const d = state.feedback[t];
-    const pm = arr(d.para_mejorar).filter(x => x && (x.tu_dijiste || x.mejor));
+    const pm = arr(d.para_mejorar).filter(x => x && (x.tu_dijiste || x.mejor)).filter(x => {
+      const k = clave(x.tu_dijiste) + "|" + clave(x.mejor);
+      const k2 = clave(x.tu_dijiste);
+      if (vistos.has(k) || (k2 && vistos.has("t:" + k2))) return false;
+      vistos.add(k); if (k2) vistos.add("t:" + k2);
+      return true;
+    });
     const pn = t === "vocabulario" ? arr(d.palabras_nuevas).filter(x => x && x.palabra) : [];
     if (!pm.length && !pn.length) return "";
     const cab = t === "pronunciacion" ? ["Lo que se escuchó", "Cómo debe sonar", "Consejo"]
@@ -1709,7 +1720,7 @@ function descargarDoc(tipos){
     return h;
   }).join("");
   const hayFeedback = tipos.some(t => state.feedback[t]);
-  const html = `<html><head><meta charset="utf-8"><title>Mi práctica de español</title>
+  const html = `<html><head><meta charset="utf-8">
 <style>body{font-family:Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.5;color:#172A3A}h1{color:#2346C8;font-size:20pt;margin-bottom:4pt}h2{font-size:15pt;border-bottom:2px solid #F4B400;padding-bottom:3pt;margin-top:18pt}h3{font-size:13pt;margin:12pt 0 4pt}p{margin:4pt 0}li{margin:3pt 0}.dato{color:#556775}table{border-collapse:collapse;width:100%;margin:6pt 0 10pt}th,td{border:1px solid #C9D5D1;padding:6pt;vertical-align:top;text-align:left;font-size:11pt}th{background:#DCE4FB}td.antes{color:#B3361F}td.mejor{color:#1E7A5A;font-weight:bold}</style></head><body>
 <h1>Mi práctica de español</h1>
 ${nombre ? `<p><b>Nombre:</b> ${escHTML(nombre)}</p>` : ""}
