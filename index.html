@@ -482,10 +482,10 @@ details.yours{box-shadow:var(--shadow)}
     var m = String((e && e.message) || e || "");
     if (m.indexOf("rate_limited") > -1) return { code: "rate_limited" };
     if (m.indexOf("sin_clave") > -1) return { code: "sin_clave" };
-    return { code: "error" };
+    return { code: "error:" + m.replace(/^Error:\s*/, "") };
   }
   /* ======= PEGA AQUÍ LA URL DE TU APP DE APPS SCRIPT (la que termina en /exec) ======= */
-  var URL_IA = "https://script.google.com/macros/s/AKfycbxfGBsvqIaw2KMjHBAvpxaBCDr1walJ2DFmQnds1q6uOks4s0rGjxNGHl8vXr73fgwl/exec";
+  var URL_IA = "PEGA_AQUI_TU_URL_EXEC";
 
   function llamar(messages, comoJson, rapido, signal){
     if (URL_IA.indexOf("https://") !== 0) return Promise.reject({ code: "sin_url" });
@@ -785,7 +785,8 @@ function errorCopy(code){
     rate_limited: "Hay demasiadas solicitudes ahora. Espera un momento y vuelve a intentarlo.",
     invalid_json: "La respuesta llegó incompleta. Haz clic otra vez.",
     cancelled: "Se canceló la solicitud."
-  })[code] || "No se pudo conectar con Claude. Intenta otra vez en un momento.";
+  })[code] || ("No se pudo conectar con la IA. Intenta otra vez en un momento." +
+    (code && code.indexOf("error:") === 0 && code.length > 6 ? " (Detalle técnico: " + code.slice(6, 220) + ")" : ""));
 }
 
 /* ---------- Monólogo ---------- */
